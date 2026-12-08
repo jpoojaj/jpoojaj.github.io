@@ -8,6 +8,7 @@
 <meta property="og:title" content="Pooja J | Data Analyst and Aspiring AI/ML Engineer">
 <meta property="og:description" content="Nine live projects: fraud analytics, supply chain, retail, healthcare ML and AI apps.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0e1120;--bg2:#12162a;--card:#171b30;--line:#262b48;--ink:#eef0f9;--mute:#a3a9c6;--acc:#ff7eb6;--acc2:#7c9cff;--ok:#5be3b0}
 *{box-sizing:border-box}
@@ -91,24 +92,73 @@ h2:after{content:"";position:absolute;left:0;bottom:0;width:46px;height:3px;bord
 .skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px}
 .skillgrid .card h3{color:var(--acc);font-size:1rem;margin-bottom:12px}
 .chips span{display:inline-block;margin:0 8px 8px 0;padding:5px 13px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:.9rem}
+
+.pill::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,227,176,.7)}100%{box-shadow:0 0 0 12px rgba(91,227,176,0)}}
+header{position:relative;overflow:hidden}
+header .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;z-index:0;animation:float 12s ease-in-out infinite}
+header .o1{width:340px;height:340px;background:#ff7eb6;top:-80px;right:-60px}
+header .o2{width:300px;height:300px;background:#7c9cff;bottom:-120px;left:30%;animation-delay:-5s}
+@keyframes float{50%{transform:translate(-30px,30px) scale(1.1)}}
+header .wrap{position:relative;z-index:1}
+.role{font-size:1.25rem;color:var(--ok);margin:0 0 14px;min-height:1.9em;font-weight:600}
+.role::after{content:"|";margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat{transition:transform .25s,border-color .25s}.stat:hover{transform:translateY(-4px);border-color:var(--acc)}
+.stat b{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:14px 0;white-space:nowrap}
+.marq div{display:inline-block;animation:slide 32s linear infinite}
+.marq span{display:inline-block;margin:0 18px;color:var(--mute);font-weight:600}
+.marq span::before{content:"\2726";color:var(--acc);margin-right:14px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.filters button{background:var(--card);border:1px solid var(--line);color:var(--mute);padding:8px 18px;border-radius:999px;font:inherit;cursor:pointer;transition:.2s}
+.filters button:hover{color:var(--ink);border-color:var(--acc2)}
+.filters button.on{background:var(--acc);color:#1a1020;border-color:var(--acc);font-weight:650}
+.card{transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(124,156,255,.16)}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.story .card h3{color:var(--acc)}
+.story .card .big{font-size:2rem;font-weight:800;color:var(--ink);margin-bottom:4px}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:20}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+body{font-family:Geist,system-ui,sans-serif}
+h1,h2,.stat b,.big,nav b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,7.5vw,5rem);line-height:1.04}
+h2{font-size:2.5rem}
+.card h3{font-family:Geist,sans-serif;font-weight:600}
+.stat b{font-size:2.2rem}
+h1 em,h2 em{font-style:italic;color:var(--acc)}
+.marq{padding:22px 0}.marq span{font-family:"Instrument Serif",serif;font-style:italic;font-size:2.2rem;color:var(--ink)}
+.marq span::before{font-style:normal;font-size:1.6rem}
+.role,.tag,.chips span,.pill,.filters button,.when,.nums span,.eyebrow{font-family:"Geist Mono",ui-monospace,monospace}
+.eyebrow{display:block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.tag,.chips span,.nums span{font-size:.78rem}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Pooja J</b><a href="#skills">Skills</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+<div class="prog" id="prog"></div>
+<nav><div class="wrap"><b>Pooja J</b><a href="#skills">Skills</a><a href="#about">About</a><a href="#projects">Projects</a>
+<a href="#impact">Findings</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
 
-<header><div class="wrap">
+<header><div class="orb o1"></div><div class="orb o2"></div><div class="wrap">
 <div class="avatar">PJ</div><span class="pill">Open to data analyst and AI/ML roles</span>
-<h1>Hi, I'm <span>Pooja J</span>.<br>I turn data into decisions.</h1>
+<p class="role" id="role"></p>
+<h1>Hi, I'm <span>Pooja J</span>.<br>I turn data into <em>decisions.</em></h1>
 <p class="sub">Data analyst and aspiring AI/ML engineer from Bengaluru. I build dashboards, analyse messy data and ship machine learning apps. 2026 B.E. graduate, available now.</p>
 <a class="btn" href="#contact">Get in touch</a><a class="btn alt" href="#projects">See my projects</a>
 <div class="stats">
-<div class="stat"><b>9</b><span>live projects</span></div>
-<div class="stat"><b>6.36M</b><span>transactions analysed</span></div>
-<div class="stat"><b>6 months</b><span>data analyst internship</span></div>
+<div class="stat"><b data-n="9">9</b><span>live projects</span></div>
+<div class="stat"><b data-n="6.36" data-d="2" data-s="M">6.36M</b><span>transactions analysed</span></div>
+<div class="stat"><b data-n="97.5" data-d="1" data-s="%">97.5%</b><span>fraud caught by top 2 risk tiers</span></div>
+<div class="stat"><b data-n="6" data-s=" months">6 months</b><span>data analyst internship</span></div>
 </div>
-</div></header>
+</div>
+</header>
+<div class="marq"><div><span>Clean</span><span>Analyse</span><span>Visualise</span><span>Predict</span><span>Ship</span><span>Clean</span><span>Analyse</span><span>Visualise</span><span>Predict</span><span>Ship</span><span>Clean</span><span>Analyse</span><span>Visualise</span><span>Predict</span><span>Ship</span><span>Clean</span><span>Analyse</span><span>Visualise</span><span>Predict</span><span>Ship</span><span>Clean</span><span>Analyse</span><span>Visualise</span><span>Predict</span><span>Ship</span></div></div>
 
-<section id="skills"><div class="wrap"><h2>Skills</h2><p class="lead">Data analytics first, with machine learning and AI on top.</p>
+<section id="skills"><div class="wrap"><span class="eyebrow">01 / Toolbox</span><h2>Skills, <em>stacked</em></h2><p class="lead">Data analytics first, with machine learning and AI on top.</p>
 <div class="skillgrid">
 <div class="card"><h3>Data analytics</h3><div class="chips"><span>SQL</span><span>Advanced Excel</span><span>Power BI</span><span>Tableau</span><span>Data cleaning</span><span>KPI dashboards</span><span>Data visualisation</span><span>PowerPoint reporting</span></div></div>
 <div class="card"><h3>Python for data</h3><div class="chips"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Exploratory analysis</span><span>Feature engineering</span></div></div>
@@ -116,21 +166,23 @@ h2:after{content:"";position:absolute;left:0;bottom:0;width:46px;height:3px;bord
 <div class="card"><h3>AI and GenAI</h3><div class="chips"><span>NLP</span><span>GenAI and LLMs</span><span>Agentic AI</span><span>Gemini API</span><span>Streamlit apps</span><span>Model deployment</span></div></div>
 </div></div></section>
 
-<section id="about"><div class="wrap"><h2>About</h2>
+<section id="about"><div class="wrap"><span class="eyebrow">02 / About</span><h2>A bit about <em>me</em></h2>
 <p class="lead" style="max-width:760px;color:var(--ink)">I have a B.E. in Computer Science and Business Systems from KS School of Engineering and Management (VTU), Bengaluru, and a Data Science and AI certification from Besant Technologies. I interned for six months as a Data Analyst at BDreamz Global Solutions, cleaning sales and distribution data and building Power BI KPI dashboards. Outside of dashboards I build ML and GenAI apps and deploy them so anyone can try them. I speak Kannada, English and some Telugu.</p>
 </div></section>
 
-<section id="projects" class="alt"><div class="wrap"><h2>Projects</h2>
+<section id="projects" class="alt"><div class="wrap"><span class="eyebrow">03 / Work</span><h2>Nine projects. <em>All live.</em></h2>
 <p class="lead">Every project below is live. Open the demo, then read the code.</p>
+<div class="filters"><button class="on" data-f="all">All 9</button><button data-f="da">Data analytics</button><button data-f="ai">AI and ML apps</button></div>
 
-<h3 style="margin:0 0 14px;color:var(--acc2)">Data analytics</h3>
+<div data-grp="da"><h3 style="margin:0 0 14px;color:var(--acc2)">Data analytics</h3>
 <div class="grid">
 <div class="card"><a class="thumb" href="https://jpoojaj.github.io/fraudscope-banking-fraud-investigation/"><img src="img/fraudscope.jpg" alt="fraudscope dashboard preview" loading="lazy"></a><h3>FraudScope: Banking Fraud Investigation</h3><p class="prob"><b>Problem</b> Fraud hides in millions of normal transactions. Investigators need to know where it happens, when, and which cases to check first.</p><div class="nums"><div><b>6.36M</b><span>transactions</span></div><div><b>8,213</b><span>fraud cases</span></div><div><b>97.5%</b><span>fraud caught by top 2 risk tiers</span></div><div><b>0.997</b><span>model AUC</span></div></div><p>Analysis of 6.36M PaySim transactions with SQL, a gradient-boosting risk model (AUC 0.997), an Excel investigation workbook and an interactive dashboard. Fraud peaks at 04:00 and sits only in TRANSFER and CASH_OUT.</p><div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Excel</span><span class="tag">Power BI</span></div><div class="links"><a href="https://jpoojaj.github.io/fraudscope-banking-fraud-investigation/">Live dashboard</a><a href="https://github.com/jpoojaj/fraudscope-banking-fraud-investigation">Code</a></div></div>
 <div class="card"><a class="thumb" href="https://jpoojaj.github.io/supplychain-iq-dashboard/"><img src="img/supplychain.jpg" alt="supplychain dashboard preview" loading="lazy"></a><h3>SupplyChain IQ</h3><p class="prob"><b>Problem</b> More than half of orders arrived late and it was unclear which shipping modes and regions caused it.</p><div class="nums"><div><b>180,519</b><span>order lines</span></div><div><b>54.8%</b><span>late deliveries</span></div><div><b>95.3%</b><span>late on First Class</span></div><div><b>0.787</b><span>model AUC</span></div></div><p>Dashboard over 180k order lines and $36.8M in sales: late-delivery rate by shipping mode and region, a mode-by-region risk heatmap and a late-delivery prediction model.</p><div class="tags"><span class="tag">Python</span><span class="tag">Excel</span><span class="tag">Dashboard</span><span class="tag">ML</span></div><div class="links"><a href="https://jpoojaj.github.io/supplychain-iq-dashboard/">Live dashboard</a><a href="https://github.com/jpoojaj/supplychain-iq-dashboard">Code</a></div></div>
 <div class="card"><a class="thumb" href="https://jpoojaj.github.io/online-retail-sales-analytics/"><img src="img/retail.jpg" alt="retail dashboard preview" loading="lazy"></a><h3>Online Retail II Sales Analytics</h3><p class="prob"><b>Problem</b> Which customers and products drive revenue, and how much is lost to returns?</p><div class="nums"><div><b>£19.64M</b><span>gross revenue</span></div><div><b>63.9%</b><span>revenue from top 10% of customers</span></div><div><b>72.4%</b><span>repeat customers</span></div><div><b>3.6%</b><span>return rate</span></div></div><p>1.07M transactions cleaned and analysed in SQL, with RFM customer segmentation. The top 10% of customers bring in 63.9% of revenue; 72.4% of customers buy more than once.</p><div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Excel</span><span class="tag">RFM</span></div><div class="links"><a href="https://jpoojaj.github.io/online-retail-sales-analytics/">Live dashboard</a><a href="https://github.com/jpoojaj/online-retail-sales-analytics">Code</a></div></div>
 </div>
 
-<h3 style="margin:34px 0 14px;color:var(--acc2)">AI and machine learning apps</h3>
+</div>
+<div data-grp="ai"><h3 style="margin:34px 0 14px;color:var(--acc2)">AI and machine learning apps</h3>
 <div class="grid">
 <div class="card"><h3>Heart Disease Prediction System</h3><p class="prob"><b>Problem</b> Heart disease is easy to miss early. This turns a few health numbers into a clear risk score and advice.</p><div class="nums"><div><b>2,622</b><span>test patients</span></div><div><b>0.82</b><span>recall on disease cases</span></div><div><b>0.79</b><span>AUC</span></div><div><b>21</b><span>engineered features</span></div></div><p>Transformer-based risk prediction with a stacking ensemble, genetic algorithm and PSO feature selection, served in a Streamlit app.</p><div class="tags"><span class="tag">PyTorch</span><span class="tag">Streamlit</span><span class="tag">ML</span></div><div class="links"><a href="https://heart-disease-transformer.streamlit.app/">Live app</a><a href="https://github.com/jpoojaj/transformer-heart-disease-prediction-system">Code</a></div></div>
 <div class="card"><h3>Real Time Transaction Monitoring System</h3><p class="prob"><b>Problem</b> Fraud is rare and slips through, while too many false alarms waste time. The app scores each transaction and shows how well the model separates the two.</p><div class="nums"><div><b>6.36M</b><span>PaySim transactions (full dataset)</span></div><div><b>0.13%</b><span>of them fraud</span></div></div><p>Random Forest fraud detection on PaySim transactions with data exploration, model metrics, ROC curve and manual transaction scoring.</p><div class="tags"><span class="tag team">Team project</span><span class="tag">Random Forest</span><span class="tag">Streamlit</span></div><div class="links"><a href="https://pooja-real-time-transaction-monitoring-system.streamlit.app/">Live app</a><a href="https://github.com/jpoojaj/Real-time-transaction-monitoring-system">Code</a></div></div>
@@ -139,18 +191,32 @@ h2:after{content:"";position:absolute;left:0;bottom:0;width:46px;height:3px;bord
 <div class="card"><h3>AI Job Application Assistant</h3><p class="prob"><b>Problem</b> Tailoring a resume and cover letter for every job is slow and repetitive.</p><div class="nums"><div><b>0-100</b><span>resume fit score</span></div><div><b>3</b><span>LLM providers supported</span></div><div><b>✓</b><span>fit score works with no API key</span></div></div><p>Scores resume-to-job fit and writes tailored resume bullets and cover letters.</p><div class="tags"><span class="tag">GenAI</span><span class="tag">NLP</span><span class="tag">Streamlit</span></div><div class="links"><a href="https://pooja-ai-job-assistant.streamlit.app/">Live app</a><a href="https://github.com/jpoojaj/ai-job-application-assistant">Code</a></div></div>
 <div class="card"><h3>Travel Loft</h3><p class="prob"><b>Problem</b> Planning a trip around a budget and a group means juggling many tabs.</p><div class="nums"><div><b>0</b><span>paid maps APIs needed</span></div><div><b>2-day</b><span>Hampi sample trip built in</span></div></div><p>AI trip planner that builds day-by-day itineraries around your budget and group size.</p><div class="tags"><span class="tag team">Team project</span><span class="tag">React</span><span class="tag">Gemini</span></div><div class="links"><a href="https://jpoojaj.github.io/travel-web-app_TRAVELOFT/">Live app</a><a href="https://github.com/jpoojaj/travel-web-app_TRAVELOFT">Code</a></div></div>
 </div>
-</div></section>
+</div></div>
+</section>
 
 
 
-<section id="experience" class="alt"><div class="wrap"><h2>Experience and education</h2><p class="lead"></p>
+<section id="impact">
+<div class="wrap">
+<span class="eyebrow">04 / Proof</span><h2>Findings that <em>mattered</em></h2>
+<p class="lead">What the data actually said, in one line each.</p>
+<div class="story">
+<div class="card"><div class="big">04:00</div><h3>Fraud peaks at 4 AM</h3><p>In 6.36M transactions, fraud sits only in TRANSFER and CASH_OUT, and spikes in the early hours.</p></div>
+<div class="card"><div class="big">95.3%</div><h3>First Class ships late</h3><p>The "premium" shipping mode was the worst for delivery, across 180k order lines.</p></div>
+<div class="card"><div class="big">63.9%</div><h3>10% of customers, most of the revenue</h3><p>RFM segmentation on 1.07M retail transactions shows where retention effort pays off.</p></div>
+<div class="card"><div class="big">8</div><h3>Languages, one safety net</h3><p>EmpowerHER gives legal, safety and wellness help to women in their own language.</p></div>
+</div>
+</div>
+</section>
+
+<section id="experience" class="alt"><div class="wrap"><span class="eyebrow">05 / Journey</span><h2>Experience and <em>education</em></h2><p class="lead"></p>
 <div class="tl">
 <div class="item"><h3>Data Analyst Intern, BDreamz Global Solutions</h3><div class="when">Apr 2026 to Sep 2026</div><p>Cleaned and prepared sales and distribution data and built Power BI KPI dashboards for the team.</p></div>
 <div class="item"><h3>B.E. Computer Science and Business Systems</h3><div class="when">KS School of Engineering and Management (VTU), Bengaluru, 2022 to 2026</div></div>
 <div class="item"><h3>Data Science and AI certification</h3><div class="when">Besant Technologies</div></div>
 </div></div></section>
 
-<section id="contact"><div class="wrap"><h2>Let's work together</h2>
+<section id="contact"><div class="wrap"><span class="eyebrow">06 / Contact</span><h2>Let's work <em>together</em></h2>
 <p class="lead">Hiring for a data analyst or AI/ML role, or need a dashboard built? Reach me any of these ways.</p>
 <div class="contact">
 <a href="mailto:pooja.j0422@gmail.com"><small>Email</small>pooja.j0422@gmail.com</a>
@@ -166,5 +232,18 @@ h2:after{content:"";position:absolute;left:0;bottom:0;width:46px;height:3px;bord
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.card,.tl .item,.contact a').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
 setTimeout(()=>document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in')),2500);
+
+(function(){
+const roles=["Data Analyst","Power BI and SQL storyteller","Aspiring AI/ML Engineer","Builder of live apps"];
+const el=document.getElementById('role');let r=0,c=0,del=false;
+function tick(){const w=roles[r];c+=del?-1:1;el.textContent=w.slice(0,c);
+let t=del?35:70;if(!del&&c===w.length){del=true;t=1400}else if(del&&c===0){del=false;r=(r+1)%roles.length;t=300}setTimeout(tick,t)}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=roles[0]}else tick();
+document.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n,d=+(b.dataset.d||0),sfx=b.dataset.s||'';const t0=performance.now();
+function f(t){const p=Math.min((t-t0)/1400,1),e=1-Math.pow(1-p,3);b.textContent=(n*e).toFixed(d)+sfx;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)});
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.querySelectorAll('[data-grp]').forEach(g=>g.style.display=(b.dataset.f==='all'||g.dataset.grp===b.dataset.f)?'':'none')});
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+})();
 </script>
 </body></html>
